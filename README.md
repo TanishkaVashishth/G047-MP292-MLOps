@@ -66,3 +66,27 @@ docker run --rm -p 8000:8000 mp292-api:1.0
 
 Kubernetes manifests are under `k8s/`. For a local cluster, load the image into
 the cluster before applying them.
+
+## Stage 4: Monitoring, retraining and final prediction
+
+**Contributor:** Atharv Kundu (S24CSEU0016)
+
+Stage 4 adds PSI-based drift monitoring, v2 retraining, the client's promotion
+rule, and the holdout prediction. See `reports/STAGE4_COMPLETION_REPORT.md`.
+
+New modules: `src/mp292/monitor.py`, `src/mp292/retrain.py`,
+`src/mp292/holdout.py`, `src/mp292/stage4.py`.
+
+Run from the repository root with the three CSV files restored via DVC:
+
+```bash
+# macOS / Linux
+PYTHONPATH=src python3 -m mp292.stage4
+
+# Windows PowerShell
+$env:PYTHONPATH = "src"
+py -3.12 -m mp292.stage4
+```
+
+This fills in `findings.yaml` monitoring and tracking sections, registers v2 in
+MLflow, and writes `predictions/holdout_predictions.csv`.
